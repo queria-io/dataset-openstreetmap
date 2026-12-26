@@ -1,0 +1,51 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: リレーションのメンバー
+  en: Relation members
+description:
+  ja: |-
+    バス路線・右左折の規制・行政界などのリレーションを構成する要素です。1 行が、1 つのリレーションの 1 つのメンバーです。
+
+    - リレーションの種類と名称は elements の `osm_type = 'relation'` の行にあります
+    - タグの無い要素と日本の外にある要素は、メンバーとして載っていても elements にはありません
+  en: |-
+    Elements that make up relations such as bus routes, turn restrictions and administrative boundaries. One row is one member of one relation.
+
+    - The kind and name of a relation are in the rows of elements where `osm_type = 'relation'`
+    - Elements without tags and elements outside Japan are listed here as members but are not in elements
+topics:
+  - リレーション
+  - バス路線
+  - 鉄道路線
+  - 行政界
+  - OSM
+sources: [openstreetmap]
+spatial_coverage: [JP]
+primary_key: [relation_id, position]
+columns:
+  - name: relation_id
+    title: { ja: "リレーションの ID", en: "Relation ID" }
+    description:
+      ja: "elements の osm_id に当たる番号"
+      en: "Number that matches osm_id in elements"
+  - name: position
+    title: { ja: "並び順", en: "Position" }
+    description:
+      ja: "リレーションの中での順番。1 から始まる番号"
+      en: "Order within the relation, starting from 1"
+  - name: member_type
+    title: { ja: "メンバーの種類", en: "Member type" }
+    description:
+      ja: "node・way・relation"
+      en: "node, way or relation"
+    dimension: categorical
+  - name: member_id
+    title: { ja: "メンバーの ID", en: "Member ID" }
+    description:
+      ja: "メンバーの種類の中での OpenStreetMap の ID"
+      en: "OpenStreetMap ID within the member type"
+  - name: role
+    title: { ja: "役割", en: "Role" }
+    description:
+      ja: "リレーションの中での役割。outer・inner・platform など。無指定は NULL"
+      en: "Role in the relation, such as outer, inner or platform. NULL when not given"

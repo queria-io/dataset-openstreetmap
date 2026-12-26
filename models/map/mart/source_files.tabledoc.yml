@@ -1,0 +1,51 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 読んだファイル
+  en: Source files
+description:
+  ja: |-
+    このデータセットを作るときに読んだ OpenStreetMap の抽出ファイルの記録です。1 行が 1 つのファイルです。
+
+    - ファイルの本体は保存していません。同じ URL の中身は毎日入れ替わります
+  en: |-
+    Record of the OpenStreetMap extract read to build this dataset. One row is one file.
+
+    - The file itself is not stored. The content at the same URL is replaced every day
+topics:
+  - 取得ファイル
+sources: [geofabrik]
+primary_key: [source_url]
+columns:
+  - name: source_url
+    title: { ja: "元のファイルの URL", en: "Source file URL" }
+  - name: page_url
+    title: { ja: "掲載ページの URL", en: "Page URL" }
+    description:
+      ja: "ファイルを掲載しているページ"
+      en: "Page that lists the file"
+  - name: sha256
+    title: { ja: "SHA-256", en: "SHA-256" }
+    description:
+      ja: "取得したファイルのハッシュ値"
+      en: "Hash of the downloaded file"
+  - name: bytes
+    title: { ja: "バイト数", en: "Size in bytes" }
+  - name: media_type
+    title: { ja: "メディアタイプ", en: "Media type" }
+  - name: retrieved_at
+    title: { ja: "取得日時", en: "Retrieved at" }
+    description:
+      ja: "ファイルを取得した日時。UTC"
+      en: "Date and time the file was downloaded, in UTC"
+  - name: etag
+    title: { ja: "ETag", en: "ETag" }
+  - name: last_modified
+    title: { ja: "更新日時", en: "Last modified" }
+    description:
+      ja: "配布元が返したファイルの更新日時"
+      en: "Modification time of the file as returned by the server"
+  - name: data_updated_at
+    title: { ja: "データの時点", en: "Data as of" }
+    description:
+      ja: "ファイルに入っている OpenStreetMap の編集の最終時点。UTC"
+      en: "Time up to which OpenStreetMap edits are included in the file, in UTC"

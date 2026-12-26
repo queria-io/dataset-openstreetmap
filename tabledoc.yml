@@ -1,0 +1,48 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: openstreetmap
+title:
+  ja: OpenStreetMap
+  en: OpenStreetMap
+description:
+  ja: |-
+    誰でも編集できる地図 OpenStreetMap の、日本の店・施設・建物・道路・土地利用・境界などです。元のタグをすべて持ち、毎月、全件を取得し直します。
+
+    出典：© OpenStreetMap contributors。Open Database License（ODbL）1.0 で提供します。Geofabrik の日本の抽出を Queria が加工したものです。
+  en: |-
+    Shops, facilities, buildings, roads, land use, boundaries and other features in Japan from OpenStreetMap, the map that anyone can edit. Every original tag is kept, and all data is retrieved again every month.
+
+    Source: © OpenStreetMap contributors. Available under the Open Database License (ODbL) 1.0. Processed by Queria from the Geofabrik extract for Japan.
+topics:
+  - 地図
+  - 施設
+  - 店舗
+  - 建物
+  - 道路
+  - 土地利用
+  - 行政区画
+  - POI
+  - GIS
+  - OSM
+  - オープンストリートマップ
+language: ja
+licenses:
+  - ODbL-1.0
+sources:
+  - id: openstreetmap
+    title: OpenStreetMap
+    url: https://www.openstreetmap.org/copyright
+  - id: geofabrik
+    title: Geofabrik の日本の抽出
+    url: https://download.geofabrik.de/asia/japan.html
+contributors:
+  - id: openstreetmap
+    title: OpenStreetMap contributors
+    url: https://www.openstreetmap.org/copyright
+    roles: [rightsHolder]
+spatial_coverage: [JP]
+update_frequency: monthly
+schemas:
+  - name: map
+    title:
+      ja: 地図
+      en: Map
