@@ -13,17 +13,30 @@ description:
 
     Source: © OpenStreetMap contributors. Available under the Open Database License (ODbL) 1.0. Processed by Queria from the Geofabrik extract for Japan.
 topics:
-  - 地図
-  - 施設
-  - 店舗
-  - 建物
-  - 道路
-  - 土地利用
-  - 行政区画
-  - POI
-  - GIS
-  - OSM
-  - オープンストリートマップ
+  ja:
+    - 地図
+    - 施設
+    - 店舗
+    - 建物
+    - 道路
+    - 土地利用
+    - 行政区画
+    - POI
+    - GIS
+    - OSM
+    - オープンストリートマップ
+  en:
+    - maps
+    - facilities
+    - stores
+    - buildings
+    - roads
+    - land use
+    - administrative divisions
+    - POI
+    - GIS
+    - OSM
+    - OpenStreetMap
 language: ja
 licenses:
   - ODbL-1.0
