@@ -1,0 +1,392 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: map.elements
+title:
+  ja: 日本の OpenStreetMap の地物
+  en: OpenStreetMap features in Japan
+description:
+  ja: 'OpenStreetMap に登録された日本の店・施設・建物・道路・土地利用・境界などの地物です。1 行が、タグの付いた 1 つの要素（ノード・ウェイ・リレーション）です。
+
+
+    - 登録の網羅の度合いは地域と種類によって違います。件数で地域を比べるときは注意してください
+
+    - 同じ施設が、点と建物の面の 2 行で登録されていることがあります
+
+    - 列に無いタグは tags から取り出します（`tags[''cuisine'']` など）'
+  en: 'Features in Japan recorded in OpenStreetMap: shops, facilities, buildings,
+    roads, land use, boundaries and so on. One row is one element (node, way or relation)
+    that has tags.
+
+
+    - Coverage differs by area and by kind of feature. Take care when you compare
+    areas by count
+
+    - The same facility may be recorded twice, as a point and as a building polygon
+
+    - Take tags that have no column from tags (for example `tags[''cuisine'']`)'
+topics:
+- 地物
+- 施設
+- 店舗
+- 建物
+- 道路
+- 土地利用
+- 境界
+- OSM
+- タグ
+sources:
+- openstreetmap
+spatial_coverage:
+- JP
+primary_key:
+- osm_type
+- osm_id
+columns:
+- name: osm_type
+  title:
+    ja: 要素の種類
+    en: Element type
+  description:
+    ja: node は点、way は線か面、relation は要素の組
+    en: node is a point, way is a line or polygon, relation is a group of elements
+  dimension: categorical
+- name: osm_id
+  title:
+    ja: OpenStreetMap の ID
+    en: OpenStreetMap ID
+  description:
+    ja: 要素の種類ごとに振られた番号
+    en: Number assigned within each element type
+- name: name
+  title:
+    ja: 名称
+    en: Name
+  description:
+    ja: name タグの値
+    en: Value of the name tag
+- name: name_en
+  title:
+    ja: 英語の名称
+    en: English name
+  description:
+    ja: name:en タグの値
+    en: Value of the name:en tag
+- name: brand
+  title:
+    ja: ブランド
+    en: Brand
+  description:
+    ja: brand タグの値。チェーン店の名前など
+    en: Value of the brand tag, such as the name of a chain
+- name: brand_wikidata
+  title:
+    ja: ブランドの Wikidata ID
+    en: Wikidata ID of brand
+  description:
+    ja: brand:wikidata タグの値
+    en: Value of the brand:wikidata tag
+- name: operator
+  title:
+    ja: 運営者
+    en: Operator
+  description:
+    ja: operator タグの値
+    en: Value of the operator tag
+- name: wikidata
+  title:
+    ja: Wikidata ID
+    en: Wikidata ID
+  description:
+    ja: wikidata タグの値。地物そのものに当たる項目
+    en: 'Value of the wikidata tag: the item for the feature itself'
+- name: amenity
+  title:
+    ja: 生活の施設
+    en: Amenity
+  description:
+    ja: amenity タグの値。restaurant・school・parking など
+    en: Value of the amenity tag, such as restaurant, school or parking
+  dimension: categorical
+- name: shop
+  title:
+    ja: 店の種類
+    en: Shop
+  description:
+    ja: shop タグの値。convenience・supermarket など
+    en: Value of the shop tag, such as convenience or supermarket
+  dimension: categorical
+- name: tourism
+  title:
+    ja: 観光・宿泊
+    en: Tourism
+  description:
+    ja: tourism タグの値。hotel・museum・attraction など
+    en: Value of the tourism tag, such as hotel, museum or attraction
+  dimension: categorical
+- name: leisure
+  title:
+    ja: 余暇の場所
+    en: Leisure
+  description:
+    ja: leisure タグの値。park・pitch・playground など
+    en: Value of the leisure tag, such as park, pitch or playground
+  dimension: categorical
+- name: office
+  title:
+    ja: 事務所の種類
+    en: Office
+  description:
+    ja: office タグの値。company・government など
+    en: Value of the office tag, such as company or government
+  dimension: categorical
+- name: craft
+  title:
+    ja: 工房・職人
+    en: Craft
+  description:
+    ja: craft タグの値。carpenter・sake など
+    en: Value of the craft tag, such as carpenter or sake
+  dimension: categorical
+- name: healthcare
+  title:
+    ja: 医療の種類
+    en: Healthcare
+  description:
+    ja: healthcare タグの値。doctor・dentist など
+    en: Value of the healthcare tag, such as doctor or dentist
+  dimension: categorical
+- name: emergency
+  title:
+    ja: 緊急用の設備
+    en: Emergency
+  description:
+    ja: emergency タグの値。defibrillator・fire_hydrant など
+    en: Value of the emergency tag, such as defibrillator or fire_hydrant
+  dimension: categorical
+- name: historic
+  title:
+    ja: 史跡の種類
+    en: Historic
+  description:
+    ja: historic タグの値。castle・memorial など
+    en: Value of the historic tag, such as castle or memorial
+  dimension: categorical
+- name: public_transport
+  title:
+    ja: 公共交通の設備
+    en: Public transport
+  description:
+    ja: public_transport タグの値。platform・station など
+    en: Value of the public_transport tag, such as platform or station
+  dimension: categorical
+- name: railway
+  title:
+    ja: 鉄道
+    en: Railway
+  description:
+    ja: railway タグの値。rail・station・level_crossing など
+    en: Value of the railway tag, such as rail, station or level_crossing
+  dimension: categorical
+- name: aeroway
+  title:
+    ja: 空港の設備
+    en: Aeroway
+  description:
+    ja: aeroway タグの値。runway・helipad など
+    en: Value of the aeroway tag, such as runway or helipad
+  dimension: categorical
+- name: aerialway
+  title:
+    ja: 索道
+    en: Aerialway
+  description:
+    ja: aerialway タグの値。cable_car・chair_lift など
+    en: Value of the aerialway tag, such as cable_car or chair_lift
+  dimension: categorical
+- name: highway
+  title:
+    ja: 道路の種類
+    en: Highway
+  description:
+    ja: highway タグの値。residential・footway・bus_stop など
+    en: Value of the highway tag, such as residential, footway or bus_stop
+  dimension: categorical
+- name: building
+  title:
+    ja: 建物の種類
+    en: Building
+  description:
+    ja: building タグの値。種類が分からない建物は yes
+    en: Value of the building tag. yes when the kind of building is not known
+  dimension: categorical
+- name: landuse
+  title:
+    ja: 土地利用
+    en: Land use
+  description:
+    ja: landuse タグの値。residential・farmland など
+    en: Value of the landuse tag, such as residential or farmland
+  dimension: categorical
+- name: natural
+  title:
+    ja: 自然の地物
+    en: Natural feature
+  description:
+    ja: natural タグの値。water・wood・peak など。SQL では二重引用符で囲む列名
+    en: Value of the natural tag, such as water, wood or peak. Quote this column name
+      with double quotes in SQL
+  dimension: categorical
+- name: water
+  title:
+    ja: 水域の種類
+    en: Water body
+  description:
+    ja: water タグの値。pond・river・lake など
+    en: Value of the water tag, such as pond, river or lake
+  dimension: categorical
+- name: waterway
+  title:
+    ja: 水路の種類
+    en: Waterway
+  description:
+    ja: waterway タグの値。river・stream・ditch など
+    en: Value of the waterway tag, such as river, stream or ditch
+  dimension: categorical
+- name: man_made
+  title:
+    ja: 人工の構造物
+    en: Man-made structure
+  description:
+    ja: man_made タグの値。bridge・tower など
+    en: Value of the man_made tag, such as bridge or tower
+  dimension: categorical
+- name: power
+  title:
+    ja: 電力の設備
+    en: Power facility
+  description:
+    ja: power タグの値。line・tower・substation など
+    en: Value of the power tag, such as line, tower or substation
+  dimension: categorical
+- name: barrier
+  title:
+    ja: 障壁の種類
+    en: Barrier
+  description:
+    ja: barrier タグの値。fence・wall・gate など
+    en: Value of the barrier tag, such as fence, wall or gate
+  dimension: categorical
+- name: boundary
+  title:
+    ja: 境界の種類
+    en: Boundary
+  description:
+    ja: boundary タグの値。administrative・protected_area など
+    en: Value of the boundary tag, such as administrative or protected_area
+  dimension: categorical
+- name: place
+  title:
+    ja: 地名の種類
+    en: Place
+  description:
+    ja: place タグの値。city・neighbourhood・island など
+    en: Value of the place tag, such as city, neighbourhood or island
+  dimension: categorical
+- name: route
+  title:
+    ja: 路線の種類
+    en: Route
+  description:
+    ja: route タグの値。bus・train・ferry など
+    en: Value of the route tag, such as bus, train or ferry
+  dimension: categorical
+- name: military
+  title:
+    ja: 軍事の施設
+    en: Military
+  description:
+    ja: military タグの値。base・range など
+    en: Value of the military tag, such as base or range
+  dimension: categorical
+- name: tags
+  title:
+    ja: すべてのタグ
+    en: All tags
+  description:
+    ja: 元のタグをすべて入れたキーと値の組。編集者が付けたまま変えていない値
+    en: Every original tag as key-value pairs, unchanged from what the mappers entered
+- name: geometry_type
+  title:
+    ja: 形の種類
+    en: Geometry type
+  description:
+    ja: POINT・LINESTRING・POLYGON・MULTIPOLYGON。形が無い行は NULL
+    en: POINT, LINESTRING, POLYGON or MULTIPOLYGON. NULL for rows with no geometry
+  dimension: categorical
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+  description:
+    ja: 地物の上に取った代表点の経度
+    en: Longitude of a representative point on the feature
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: 地物の上に取った代表点の緯度
+    en: Latitude of a representative point on the feature
+- name: mesh_80km_code
+  title:
+    ja: 1 次メッシュコード
+    en: 1st-level mesh code
+  description:
+    ja: 代表点が入る JIS X 0410 の 1 次メッシュ。約 80km 四方
+    en: JIS X 0410 1st-level mesh (about 80 km square) that contains the representative
+      point
+  entity: jp.mesh
+- name: mesh_10km_code
+  title:
+    ja: 2 次メッシュコード
+    en: 2nd-level mesh code
+  description:
+    ja: 代表点が入る 2 次メッシュ。約 10km 四方
+    en: 2nd-level mesh (about 10 km square) that contains the representative point
+  entity: jp.mesh
+- name: mesh_1km_code
+  title:
+    ja: 3 次メッシュコード
+    en: 3rd-level mesh code
+  description:
+    ja: 代表点が入る 3 次メッシュ。約 1km 四方
+    en: 3rd-level mesh (about 1 km square) that contains the representative point
+  entity: jp.mesh
+- name: geometry
+  title:
+    ja: 形
+    en: Geometry
+  description:
+    ja: 経度・緯度の順の座標。路線や規制など、面にならないリレーションは NULL
+    en: Coordinates in longitude, latitude order. NULL for relations that do not form
+      a polygon, such as routes and restrictions
+- name: version
+  title:
+    ja: 編集のバージョン
+    en: Edit version
+  description:
+    ja: 要素が編集されるたびに 1 ずつ増える番号
+    en: Number that goes up by one each time the element is edited
+- name: updated_at
+  title:
+    ja: 最終更新日時
+    en: Last edited at
+  description:
+    ja: 要素が最後に編集された日時。UTC
+    en: Date and time the element was last edited, in UTC
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: その要素を開く openstreetmap.org のページ
+    en: Page on openstreetmap.org that shows the element
