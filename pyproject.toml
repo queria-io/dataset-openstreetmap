@@ -6,7 +6,6 @@ requires-python = ">=3.13"
 dependencies = [
     "dbt-core>=1.10.0",
     "dbt-duckdb>=1.10.0",
-    "fdl-cli>=0.44.1",
     "osmium>=4.3.0",
     "pyarrow>=21.0.0",
 ]
